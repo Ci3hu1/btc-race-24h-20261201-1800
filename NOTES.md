@@ -54,7 +54,34 @@ momentum profit; the DP schedule still captures ~4x their PnL.)
 
 ## Kit check
 
-- (fill in after `node cli/makefun.mjs check` passes)
+- `node cli/makefun.mjs check` (2 Dec 2026 ~01:40 WIB, commit 5393ace):
+  **14 passed, 1 failed, 4 skipped, 5 checked at submission.**
+- Passes: competition_open, snapshot (11 files, 76,874 bytes),
+  license_osi (MIT), entrypoint (main.py, Python 3.13),
+  transcripts_present (2 sessions), transcripts_recorded,
+  thinking_wellformed (177 messages, in order),
+  thinking_in_window (all timestamps 18:00–18:40 UTC, inside the window),
+  thinking_reproduces (393/1199 lines = 32.7% authored, ≥30% required;
+  main.py has 70 authored lines), thinking_on_task (4/4 terms),
+  thinking_turns (68), thinking_revised, transcripts_run_record,
+  thinking_own_work.
+- **FAIL: thinking_priced — 0 usage rows on the 2 Muse app sessions.**
+  This is the known subagent gap: a subagent's usage rows are written
+  only once its run completes. The top-level agent must run the usage
+  SELECT (its own agent_id 69a797fe-7d98-48c1-a19e-e0fc5b900725 + this
+  builder's 48cdbf8e-5e22-421c-9639-83523c3f5b71), re-bundle with
+  --muse-usage, and check again — nothing needs rebuilding.
+- Bundle: ~/workspace/tools/makefun/btc-race-24h-20261201-1800-transcripts.tar.gz
+  (348,727 bytes, sha256 7f0fc547d7e05a675e962991aac210bbafda712b5fdf4f6e2eede3f9a4ac84e3)
+  — 2 sessions (builder + parent), system prompt uploaded, instruction
+  files collected, prompt recorded (scheduled), MCP none, provider meta,
+  effort default. Redactions: 5 emails, 268 home paths, 165 usernames,
+  1 credential, 21 personal details.
+- At-submission checks (site verifies at submit): repo_public (repo IS
+  public), repo_owner (GitHub login Ci3hu1 owns it — same as prior
+  submitted entries), repo_created_after_open (created 2026-12-01
+  18:34:35Z, after opening 18:00:00Z), commit_in_repo (5393ace pushed
+  to main), duplicate_snapshot (own work, differs from all baselines).
 
 ## Live score
 
